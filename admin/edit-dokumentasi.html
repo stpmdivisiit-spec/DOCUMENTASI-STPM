@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Edit Dokumentasi - Admin STPM Santa Ursula Ende</title>
+    <link href="../css/styles.css" rel="stylesheet" />
+    <link href="../assets/css/custom.css" rel="stylesheet" />
+    <link href="../assets/css/responsive.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.png" />
+    <script data-search-pseudo-elements defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/js/all.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.28.0/feather.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="nav-fixed">
+    <nav class="topnav navbar navbar-expand shadow justify-content-between justify-content-sm-start navbar-light bg-white" id="sidenavAccordion">
+        <button class="btn btn-icon btn-transparent-dark order-1 order-lg-0 me-2 ms-lg-2 me-lg-0" id="sidebarToggle"><i data-feather="menu"></i></button>
+        <a class="navbar-brand pe-3 ps-4 ps-lg-2" href="dashboard.html">Admin STPM Sanur</a>
+        <ul class="navbar-nav align-items-center ms-auto">
+            <li class="nav-item me-3">
+                <a class="btn btn-sm btn-outline-danger" href="javascript:void(0);" data-action="logout">
+                    <i data-feather="log-out" class="me-1" style="width:14px;height:14px;"></i>Logout
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sidenav shadow-right sidenav-light">
+                <div class="sidenav-menu">
+                    <div class="nav accordion" id="accordionSidenav">
+                        <div class="sidenav-menu-heading">Utama</div>
+                        <a class="nav-link" href="dashboard.html">
+                            <div class="nav-link-icon"><i data-feather="activity"></i></div>
+                            Dashboard
+                        </a>
+                        <div class="sidenav-menu-heading">Manajemen Dokumentasi</div>
+                        <a class="nav-link active" href="dokumentasi.html">
+                            <div class="nav-link-icon"><i data-feather="folder"></i></div>
+                            Daftar Dokumentasi
+                        </a>
+                        <a class="nav-link" href="tambah-dokumentasi.html">
+                            <div class="nav-link-icon"><i data-feather="plus-circle"></i></div>
+                            Tambah Dokumentasi
+                        </a>
+                    </div>
+                </div>
+                <div class="sidenav-footer">
+                    <div class="sidenav-footer-content">
+                        <div class="sidenav-footer-subtitle">Login sebagai:</div>
+                        <div class="sidenav-footer-title" data-admin-name>Administrator</div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div id="layoutSidenav_content">
+            <main>
+                <header class="page-header page-header-compact page-header-light border-bottom bg-white mb-4">
+                    <div class="container-xl px-4">
+                        <div class="page-header-content">
+                            <div class="row align-items-center justify-content-between pt-3">
+                                <div class="col-auto mb-3">
+                                    <h1 class="page-header-title">
+                                        <div class="page-header-icon"><i data-feather="edit"></i></div>
+                                        Edit Dokumentasi Kegiatan
+                                    </h1>
+                                </div>
+                                <div class="col-12 col-xl-auto mb-3">
+                                    <a class="btn btn-sm btn-light text-primary" href="dokumentasi.html">
+                                        <i data-feather="arrow-left" class="me-1"></i>Kembali ke Daftar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="container-xl px-4">
+                    <form id="formDokumentasi" data-mode="edit" novalidate>
+                        <!-- A. Informasi Kegiatan -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header fw-bold">A. Informasi Kegiatan</div>
+                            <div class="card-body">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-8">
+                                        <label class="small fw-semibold mb-1" for="inputNamaKegiatan">Nama Kegiatan <span class="text-danger">*</span></label>
+                                        <input type="text" id="inputNamaKegiatan" class="form-control" required />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="small fw-semibold mb-1" for="inputTanggalKegiatan">Tanggal Kegiatan <span class="text-danger">*</span></label>
+                                        <input type="date" id="inputTanggalKegiatan" class="form-control" required />
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="small fw-semibold mb-1">Deskripsi Kegiatan <span class="text-danger">*</span></label>
+                                    <div id="richEditorToolbar" class="stpm-editor-toolbar">
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="bold"><b>B</b></button>
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="italic"><i>I</i></button>
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="underline"><u>U</u></button>
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="insertOrderedList"><i class="fas fa-list-ol"></i></button>
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="formatBlock" data-val="p">P</button>
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="createLink"><i class="fas fa-link"></i></button>
+                                        <button type="button" class="btn btn-outline-secondary" data-cmd="removeFormat"><i class="fas fa-eraser"></i></button>
+                                    </div>
+                                    <div id="deskripsiEditor" class="stpm-editor-area" contenteditable="true" role="textbox" aria-multiline="true"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto Tersimpan di Google Drive -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header fw-bold">B. Foto Tersimpan Saat Ini</div>
+                            <div class="card-body">
+                                <div class="row g-3" id="existingPhotosGrid">
+                                    <div class="col-12 text-muted small">Memuat foto tersimpan...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tambah Foto Baru -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <span class="fw-bold">C. Tambah Foto Baru (Otomatis Konversi WebP)</span>
+                                <span class="badge bg-primary" id="photoCountBadge">0 / 20 Foto</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3 mb-3 p-3 bg-light rounded border">
+                                    <div class="col-md-6">
+                                        <label class="small fw-semibold mb-1" for="inputWebpQuality">Kualitas WebP: <span id="labelWebpQuality" class="text-primary">85%</span></label>
+                                        <input type="range" id="inputWebpQuality" class="form-range" min="50" max="95" step="5" value="85" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-semibold mb-1" for="inputMaxDim">Batas Maksimum Dimensi (px)</label>
+                                        <select id="inputMaxDim" class="form-select form-select-sm">
+                                            <option value="1920">1920 px</option>
+                                            <option value="2560" selected>2560 px (Rekomendasi)</option>
+                                            <option value="3840">3840 px</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="photoDropzone" class="stpm-dropzone mb-3">
+                                    <i data-feather="upload-cloud" class="text-primary mb-2" style="width:36px;height:36px;"></i>
+                                    <h6 class="fw-bold text-dark mb-1">Klik atau Tarik &amp; Lepas Foto Tambahan</h6>
+                                    <p class="small text-muted mb-0">Total gabungan foto lama + foto baru maksimal 20 foto per kegiatan.</p>
+                                    <input type="file" id="inputFotoFiles" class="d-none" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple />
+                                </div>
+
+                                <div id="conversionStatusText" class="small fw-semibold text-primary mb-2"></div>
+                                <div id="photoSavingsSummary" class="alert alert-success py-2 px-3 small d-none"></div>
+                                <div class="row g-3" id="photoPreviewGrid"></div>
+
+                                <div id="uploadProgressWrapper" class="mt-4 d-none">
+                                    <div class="small fw-semibold mb-1" id="uploadProgressText">Menyimpan perubahan...</div>
+                                    <div class="progress" style="height:22px;">
+                                        <div id="uploadProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width:0%;">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-end gap-2">
+                                <a href="dokumentasi.html" class="btn btn-secondary">Batal</a>
+                                <button type="submit" id="btnSubmitDokumentasi" class="btn btn-primary">
+                                    <i data-feather="save" class="me-1" style="width:15px;height:15px;"></i>Simpan Perubahan
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </main>
+
+            <footer class="footer-admin mt-auto footer-light">
+                <div class="container-xl px-4">
+                    <div class="row">
+                        <div class="col-md-6 small">Copyright &copy; STPM Santa Ursula Ende 2026</div>
+                        <div class="col-md-6 text-md-end small">Edit Dokumentasi</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js" crossorigin="anonymous"></script>
+    <script src="../js/scripts.js"></script>
+    <script src="../config/app-config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/upload.js"></script>
+</body>
+</html>

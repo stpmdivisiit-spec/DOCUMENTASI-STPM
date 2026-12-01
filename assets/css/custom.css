@@ -1,0 +1,228 @@
+/* ============================================================================
+ * Custom Styles - Sistem Dokumentasi Kegiatan STPM Santa Ursula Ende
+ * Dibangun di atas SB Admin Pro v2.0.4 (Bootstrap 5)
+ * ============================================================================ */
+
+:root {
+  --stpm-accent: #0061f2;
+  --stpm-surface-muted: #f2f6fc;
+  --stpm-border: #e0e5ec;
+}
+
+/* Carousel Modal Foto Proporsional (tidak terpotong) */
+.stpm-carousel-stage {
+  background-color: #111827;
+  border-radius: 0.35rem;
+  min-height: 360px;
+  max-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.stpm-carousel-stage img {
+  max-height: 62vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.stpm-carousel-counter {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(17, 24, 39, 0.78);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  z-index: 5;
+}
+
+.stpm-carousel-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.65rem 0.25rem;
+  scrollbar-width: thin;
+}
+
+.stpm-thumb-btn {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 46px;
+  border: 2px solid transparent;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  padding: 0;
+  background: #1f2937;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.stpm-thumb-btn.active {
+  border-color: var(--stpm-accent);
+  transform: translateY(-1px);
+}
+
+.stpm-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Deskripsi Kegiatan (Rich Text Output) */
+.stpm-rich-output {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #363d47;
+  word-wrap: break-word;
+}
+
+.stpm-rich-output p:last-child {
+  margin-bottom: 0;
+}
+
+/* Rich Text Editor Sederhana (Admin Form) */
+.stpm-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background-color: #f8f9fa;
+  border: 1px solid #c5ccd6;
+  border-bottom: 0;
+  border-radius: 0.35rem 0.35rem 0 0;
+}
+
+.stpm-editor-toolbar .btn {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.stpm-editor-area {
+  min-height: 180px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0.875rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid #c5ccd6;
+  border-radius: 0 0 0.35rem 0.35rem;
+  line-height: 1.6;
+}
+
+.stpm-editor-area:focus {
+  outline: none;
+  border-color: #69a5ff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 97, 242, 0.18);
+}
+
+/* Dropzone Upload Foto */
+.stpm-dropzone {
+  border: 2px dashed #c5ccd6;
+  border-radius: 0.5rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background-color: var(--stpm-surface-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.stpm-dropzone:hover,
+.stpm-dropzone.dragover {
+  border-color: var(--stpm-accent);
+  background-color: #e8f1ff;
+}
+
+/* Grid Preview Foto Upload */
+.stpm-preview-card {
+  border: 1px solid var(--stpm-border);
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background: #ffffff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.stpm-preview-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #1f2937;
+  overflow: hidden;
+}
+
+.stpm-preview-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stpm-preview-remove {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  z-index: 3;
+}
+
+.stpm-preview-meta {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.76rem;
+  flex: 1;
+}
+
+/* Toast Container */
+.stpm-toast-container {
+  position: fixed;
+  top: 4.25rem;
+  right: 1rem;
+  z-index: 1090;
+  max-width: 380px;
+}
+
+/* Empty & Loading State */
+.stpm-empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #69707a;
+}
+
+.stpm-empty-state img {
+  max-width: 180px;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+/* Tabel Rapi */
+.table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.table th.sortable:hover {
+  background-color: #f2f6fc;
+}
+
+.stpm-desc-truncate {
+  max-width: 280px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Loading Overlay untuk Download ZIP */
+.stpm-download-progress-box {
+  background: #f8f9fa;
+  border: 1px solid var(--stpm-border);
+  border-radius: 0.35rem;
+  padding: 1rem;
+}

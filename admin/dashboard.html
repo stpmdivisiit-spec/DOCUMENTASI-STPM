@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Dashboard Administrator - Dokumentasi STPM Santa Ursula Ende</title>
+    <link href="../css/styles.css" rel="stylesheet" />
+    <link href="../assets/css/custom.css" rel="stylesheet" />
+    <link href="../assets/css/responsive.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.png" />
+    <script data-search-pseudo-elements defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/js/all.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.28.0/feather.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="nav-fixed">
+    <!-- Top Navigation -->
+    <nav class="topnav navbar navbar-expand shadow justify-content-between justify-content-sm-start navbar-light bg-white" id="sidenavAccordion">
+        <button class="btn btn-icon btn-transparent-dark order-1 order-lg-0 me-2 ms-lg-2 me-lg-0" id="sidebarToggle"><i data-feather="menu"></i></button>
+        <a class="navbar-brand pe-3 ps-4 ps-lg-2" href="dashboard.html">Admin STPM Sanur</a>
+        <ul class="navbar-nav align-items-center ms-auto">
+            <li class="nav-item me-2 d-none d-sm-block">
+                <a class="btn btn-sm btn-light text-primary" href="../index.html" target="_blank">
+                    <i data-feather="external-link" class="me-1" style="width:14px;height:14px;"></i>Lihat Halaman Publik
+                </a>
+            </li>
+            <li class="nav-item dropdown no-caret dropdown-user me-3 me-lg-4">
+                <a class="btn btn-icon btn-transparent-dark dropdown-toggle" id="navbarDropdownUserImage" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i data-feather="user"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end border-0 shadow animated--fade-in-up" aria-labelledby="navbarDropdownUserImage">
+                    <h6 class="dropdown-header d-flex align-items-center">
+                        <div class="dropdown-user-details">
+                            <div class="dropdown-user-details-name" data-admin-name>Administrator</div>
+                            <div class="dropdown-user-details-email" data-admin-email>-</div>
+                        </div>
+                    </h6>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#modalPengaturanKeamanan">
+                        <div class="dropdown-item-icon"><i data-feather="key"></i></div>
+                        Pengaturan Password
+                    </a>
+                    <a class="dropdown-item text-danger" href="javascript:void(0);" data-action="logout">
+                        <div class="dropdown-item-icon"><i data-feather="log-out"></i></div>
+                        Keluar (Logout)
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="layoutSidenav">
+        <!-- Side Navigation -->
+        <div id="layoutSidenav_nav">
+            <nav class="sidenav shadow-right sidenav-light">
+                <div class="sidenav-menu">
+                    <div class="nav accordion" id="accordionSidenav">
+                        <div class="sidenav-menu-heading">Utama</div>
+                        <a class="nav-link active" href="dashboard.html">
+                            <div class="nav-link-icon"><i data-feather="activity"></i></div>
+                            Dashboard
+                        </a>
+                        <div class="sidenav-menu-heading">Manajemen Dokumentasi</div>
+                        <a class="nav-link" href="dokumentasi.html">
+                            <div class="nav-link-icon"><i data-feather="folder"></i></div>
+                            Daftar Dokumentasi
+                        </a>
+                        <a class="nav-link" href="tambah-dokumentasi.html">
+                            <div class="nav-link-icon"><i data-feather="plus-circle"></i></div>
+                            Tambah Dokumentasi
+                        </a>
+                        <div class="sidenav-menu-heading">Sistem</div>
+                        <a class="nav-link" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#modalPengaturanKeamanan">
+                            <div class="nav-link-icon"><i data-feather="settings"></i></div>
+                            Keamanan &amp; Password
+                        </a>
+                        <a class="nav-link text-danger" href="javascript:void(0);" data-action="logout">
+                            <div class="nav-link-icon text-danger"><i data-feather="log-out"></i></div>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+                <div class="sidenav-footer">
+                    <div class="sidenav-footer-content">
+                        <div class="sidenav-footer-subtitle">Login sebagai:</div>
+                        <div class="sidenav-footer-title" data-admin-name>Administrator</div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div id="layoutSidenav_content">
+            <main id="adminDashboardRoot">
+                <header class="page-header page-header-dark bg-gradient-primary-to-secondary pb-10">
+                    <div class="container-xl px-4">
+                        <div class="page-header-content pt-4">
+                            <div class="row align-items-center justify-content-between">
+                                <div class="col-auto mt-4">
+                                    <h1 class="page-header-title">
+                                        <div class="page-header-icon"><i data-feather="activity"></i></div>
+                                        Dashboard Administrator
+                                    </h1>
+                                    <div class="page-header-subtitle">Ringkasan rekapitulasi dokumentasi kegiatan, statistik foto, dan aktivitas sistem</div>
+                                </div>
+                                <div class="col-12 col-xl-auto mt-4">
+                                    <a href="tambah-dokumentasi.html" class="btn btn-white text-primary shadow-sm">
+                                        <i data-feather="plus" class="me-1"></i>Tambah Dokumentasi Baru
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="container-xl px-4 mt-n10">
+                    <!-- 4 Card Statistik -->
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-primary text-white h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="me-3">
+                                            <div class="text-white-75 small">Total Kegiatan</div>
+                                            <div class="text-lg fw-bold" id="admStatTotalKegiatan">-</div>
+                                        </div>
+                                        <i class="feather-xl text-white-50" data-feather="calendar"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between small">
+                                    <a class="text-white stretched-link" href="dokumentasi.html">Kelola Kegiatan</a>
+                                    <i class="fas fa-angle-right text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-success text-white h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="me-3">
+                                            <div class="text-white-75 small">Total Dokumentasi Foto</div>
+                                            <div class="text-lg fw-bold" id="admStatTotalFoto">-</div>
+                                        </div>
+                                        <i class="feather-xl text-white-50" data-feather="image"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between small">
+                                    <span class="text-white-75">Tersimpan WebP di Drive</span>
+                                    <i class="fas fa-check text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-warning text-white h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="me-3">
+                                            <div class="text-white-75 small">Kegiatan Bulan Ini</div>
+                                            <div class="text-lg fw-bold" id="admStatBulanIni">-</div>
+                                        </div>
+                                        <i class="feather-xl text-white-50" data-feather="trending-up"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between small">
+                                    <span class="text-white-75">Periode berjalan</span>
+                                    <i class="fas fa-angle-right text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-info text-white h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="me-3">
+                                            <div class="text-white-75 small">Dokumentasi Terbaru</div>
+                                            <div class="text-lg fw-bold" id="admStatTerbaru">-</div>
+                                        </div>
+                                        <i class="feather-xl text-white-50" data-feather="clock"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between small">
+                                    <span class="text-white-75">5 entri mutakhir</span>
+                                    <i class="fas fa-angle-right text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grafik Bulanan & Tahunan -->
+                    <div class="row">
+                        <div class="col-xl-7 mb-4">
+                            <div class="card card-header-actions h-100 shadow-sm">
+                                <div class="card-header">
+                                    Grafik Dokumentasi Bulanan (<span id="chartBulananYear"></span>)
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-bar" style="height:280px;">
+                                        <canvas id="chartDokumentasiBulanan"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-5 mb-4">
+                            <div class="card card-header-actions h-100 shadow-sm">
+                                <div class="card-header">Tren Dokumentasi per Tahun</div>
+                                <div class="card-body">
+                                    <div class="chart-area" style="height:280px;">
+                                        <canvas id="chartDokumentasiTahunan"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dokumentasi Terbaru & Aktivitas Administrator -->
+                    <div class="row">
+                        <div class="col-xl-5 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-header">Dokumentasi Terbaru</div>
+                                <div class="card-body" id="admRecentDocsList">
+                                    <div class="text-muted small text-center py-3">Memuat...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-7 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-header">Aktivitas Administrator Terakhir</div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover mb-0 align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Waktu</th>
+                                                    <th>Aktivitas</th>
+                                                    <th>Keterangan</th>
+                                                    <th class="text-center">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admActivityLogTbody">
+                                                <tr><td colspan="4" class="text-center text-muted small py-3">Memuat log...</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer-admin mt-auto footer-light">
+                <div class="container-xl px-4">
+                    <div class="row">
+                        <div class="col-md-6 small">Copyright &copy; STPM Santa Ursula Ende 2026</div>
+                        <div class="col-md-6 text-md-end small">Admin Panel - SB Admin Pro</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal Pengaturan Keamanan & Password -->
+    <div class="modal fade" id="modalPengaturanKeamanan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Pengaturan Keamanan &amp; Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formChangeAdminPassword" class="mb-4">
+                        <h6 class="fw-bold text-primary mb-2">1. Ubah Password Login Administrator</h6>
+                        <div class="mb-2">
+                            <label class="small mb-1" for="inputOldAdminPwd">Password Lama</label>
+                            <input type="password" id="inputOldAdminPwd" class="form-control form-control-sm" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="small mb-1" for="inputNewAdminPwd">Password Baru (min. 8 karakter)</label>
+                            <input type="password" id="inputNewAdminPwd" class="form-control form-control-sm" minlength="8" required />
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-primary">Simpan Password Admin</button>
+                    </form>
+
+                    <hr />
+
+                    <form id="formUpdateDownloadPassword">
+                        <h6 class="fw-bold text-success mb-2">2. Ubah Password Download Tanpa Watermark</h6>
+                        <p class="small text-muted mb-2">Password ini digunakan pengunjung yang berwenang untuk mengunduh foto PNG tanpa watermark (disimpan terenkripsi di server GAS).</p>
+                        <div class="mb-2">
+                            <label class="small mb-1" for="inputNewDownloadPwd">Password Download Baru (min. 6 karakter)</label>
+                            <input type="password" id="inputNewDownloadPwd" class="form-control form-control-sm" minlength="6" required />
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-success">Perbarui Password Download</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js" crossorigin="anonymous"></script>
+    <script src="../js/scripts.js"></script>
+    <script src="../config/app-config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/dokumentasi.js"></script>
+</body>
+</html>

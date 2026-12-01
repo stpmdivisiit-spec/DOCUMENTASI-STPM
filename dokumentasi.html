@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Rekapitulasi Dokumentasi Kegiatan STPM Santa Ursula Ende" />
+    <title>Rekapitulasi Kegiatan - STPM Santa Ursula Ende</title>
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="assets/css/custom.css" rel="stylesheet" />
+    <link href="assets/css/responsive.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.png" />
+    <script data-search-pseudo-elements defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/js/all.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.28.0/feather.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="nav-fixed">
+    <nav class="topnav navbar navbar-expand shadow justify-content-between justify-content-sm-start navbar-light bg-white" id="sidenavAccordion">
+        <button class="btn btn-icon btn-transparent-dark order-1 order-lg-0 me-2 ms-lg-2 me-lg-0" id="sidebarToggle" aria-label="Toggle navigasi"><i data-feather="menu"></i></button>
+        <a class="navbar-brand pe-3 ps-4 ps-lg-2" href="index.html">STPM Santa Ursula</a>
+        <ul class="navbar-nav align-items-center ms-auto">
+            <li class="nav-item me-2">
+                <a class="btn btn-sm btn-primary" href="admin/index.html">
+                    <i data-feather="lock" class="me-1" style="width:14px;height:14px;"></i>Login Admin
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sidenav shadow-right sidenav-light">
+                <div class="sidenav-menu">
+                    <div class="nav accordion" id="accordionSidenav">
+                        <div class="sidenav-menu-heading">Menu Publik</div>
+                        <a class="nav-link" href="index.html">
+                            <div class="nav-link-icon"><i data-feather="home"></i></div>
+                            Dashboard Dokumentasi
+                        </a>
+                        <a class="nav-link active" href="dokumentasi.html">
+                            <div class="nav-link-icon"><i data-feather="image"></i></div>
+                            Rekapitulasi Kegiatan
+                        </a>
+                        <div class="sidenav-menu-heading">Administrator</div>
+                        <a class="nav-link" href="admin/index.html">
+                            <div class="nav-link-icon"><i data-feather="shield"></i></div>
+                            Portal Admin
+                        </a>
+                    </div>
+                </div>
+                <div class="sidenav-footer">
+                    <div class="sidenav-footer-content">
+                        <div class="sidenav-footer-subtitle">Institusi:</div>
+                        <div class="sidenav-footer-title">STPM Santa Ursula Ende</div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div id="layoutSidenav_content">
+            <main>
+                <header class="page-header page-header-compact page-header-light border-bottom bg-white mb-4">
+                    <div class="container-xl px-4">
+                        <div class="page-header-content">
+                            <div class="row align-items-center justify-content-between pt-3">
+                                <div class="col-auto mb-3">
+                                    <h1 class="page-header-title">
+                                        <div class="page-header-icon"><i data-feather="image"></i></div>
+                                        Rekapitulasi Dokumentasi Kegiatan
+                                    </h1>
+                                </div>
+                                <div class="col-12 col-xl-auto mb-3">
+                                    <a class="btn btn-sm btn-light text-primary" href="index.html">
+                                        <i data-feather="arrow-left" class="me-1"></i>Kembali ke Dashboard
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="container-xl px-4">
+                    <div class="card mb-4 shadow-sm">
+                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span>Arsip Lengkap Dokumentasi Kegiatan STPM Santa Ursula Ende</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <label for="filterPageSize" class="small text-muted mb-0">Tampilkan:</label>
+                                <select id="filterPageSize" class="form-select form-select-sm" style="width:auto;">
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-2 mb-3">
+                                <div class="col-lg-4 col-md-6">
+                                    <label class="small text-muted mb-1" for="filterSearch">Cari Kegiatan</label>
+                                    <input type="search" id="filterSearch" class="form-control form-control-sm" placeholder="Cari nama atau deskripsi kegiatan..." />
+                                </div>
+                                <div class="col-lg-2 col-md-6">
+                                    <label class="small text-muted mb-1" for="filterTanggal">Tanggal</label>
+                                    <input type="date" id="filterTanggal" class="form-control form-control-sm" />
+                                </div>
+                                <div class="col-lg-2 col-md-4">
+                                    <label class="small text-muted mb-1" for="filterBulan">Bulan</label>
+                                    <select id="filterBulan" class="form-select form-select-sm">
+                                        <option value="">Semua Bulan</option>
+                                        <option value="01">Januari</option>
+                                        <option value="02">Februari</option>
+                                        <option value="03">Maret</option>
+                                        <option value="04">April</option>
+                                        <option value="05">Mei</option>
+                                        <option value="06">Juni</option>
+                                        <option value="07">Juli</option>
+                                        <option value="08">Agustus</option>
+                                        <option value="09">September</option>
+                                        <option value="10">Oktober</option>
+                                        <option value="11">November</option>
+                                        <option value="12">Desember</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 col-md-4">
+                                    <label class="small text-muted mb-1" for="filterTahun">Tahun</label>
+                                    <select id="filterTahun" class="form-select form-select-sm">
+                                        <option value="">Semua Tahun</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 col-md-4 d-flex align-items-end">
+                                    <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline-secondary w-100">Reset</button>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="text-center" style="width:55px;">No</th>
+                                            <th class="sortable" data-sort="Nama_Kegiatan">Nama Kegiatan</th>
+                                            <th class="sortable text-nowrap" data-sort="Tanggal_Kegiatan">Tanggal Kegiatan</th>
+                                            <th class="sortable text-center text-nowrap" data-sort="Jumlah_Foto">Jumlah Foto</th>
+                                            <th>Deskripsi Singkat</th>
+                                            <th class="text-center" style="width:120px;">Lihat</th>
+                                            <th class="text-center" style="width:125px;">Download</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="publicDocsTbody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+                                <div class="small text-muted" id="tableDataInfo">Menampilkan 0 data</div>
+                                <ul class="pagination pagination-sm mb-0" id="tablePagination"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer-admin mt-auto footer-light">
+                <div class="container-xl px-4">
+                    <div class="row">
+                        <div class="col-md-6 small">Copyright &copy; STPM Santa Ursula Ende 2026</div>
+                        <div class="col-md-6 text-md-end small">Sistem Informasi Dokumentasi Kegiatan</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal Lihat Dokumentasi -->
+    <div class="modal fade" id="modalLihatDokumentasi" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" id="viewModalTitle">Detail Dokumentasi</h5>
+                        <div class="small text-muted" id="viewModalDate"></div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="position-relative">
+                        <div class="stpm-carousel-stage" id="viewCarouselStage"></div>
+                        <button type="button" id="btnCarouselPrev" class="btn btn-dark btn-icon position-absolute top-50 start-0 translate-middle-y ms-2 opacity-75"><i class="fas fa-chevron-left"></i></button>
+                        <button type="button" id="btnCarouselNext" class="btn btn-dark btn-icon position-absolute top-50 end-0 translate-middle-y me-2 opacity-75"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="stpm-carousel-thumbs" id="viewCarouselThumbs"></div>
+                    <hr class="my-3" />
+                    <h6 class="fw-bold text-primary mb-2">Deskripsi Kegiatan</h6>
+                    <div class="stpm-rich-output" id="viewModalDesc"></div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <span class="small text-muted">Maksimal 20 foto per kegiatan.</span>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-success" id="btnModalDownloadDoc">Download Dokumentasi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pilihan Download -->
+    <div class="modal fade" id="modalDownloadPilihan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Download Dokumentasi Foto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">Kegiatan: <strong class="text-dark" id="dlModalKegiatanName">-</strong></p>
+                    <div id="dlActionButtons" class="d-grid gap-2">
+                        <button type="button" id="btnDownloadWithWatermark" class="btn btn-primary py-2">Download dengan Watermark (Langsung)</button>
+                        <button type="button" id="btnDownloadWithoutWatermark" class="btn btn-outline-dark py-2">Download Tanpa Watermark (Perlu Password)</button>
+                    </div>
+                    <div id="dlPasswordSection" class="mt-3 pt-3 border-top d-none">
+                        <form id="formDownloadPassword">
+                            <label class="small fw-semibold mb-1" for="dlPasswordInput">Password Unduhan Tanpa Watermark</label>
+                            <div class="input-group input-group-sm mb-2">
+                                <input type="password" id="dlPasswordInput" class="form-control" placeholder="Password otorisasi..." required />
+                                <button type="button" id="btnToggleDlPassword" class="btn btn-outline-secondary"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div id="dlPasswordError" class="alert alert-danger py-2 px-3 small d-none"></div>
+                            <button type="submit" class="btn btn-success btn-sm w-100">Validasi &amp; Unduh ZIP</button>
+                        </form>
+                    </div>
+                    <div id="dlProgressSection" class="stpm-download-progress-box mt-3 d-none">
+                        <div class="small fw-semibold mb-2" id="dlProgressText">Memproses...</div>
+                        <div class="progress" style="height:20px;">
+                            <div id="dlProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width:0%;">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
+    <script src="js/scripts.js"></script>
+    <script src="config/app-config.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/watermark.js"></script>
+    <script src="assets/js/download.js"></script>
+    <script src="assets/js/frontend.js"></script>
+</body>
+</html>
